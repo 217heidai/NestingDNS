@@ -100,8 +100,10 @@ jobs:
           set -e
           # SDK package/compile does not build runtime deps first; smartdns
           # needs libopenssl headers in staging.
-          make package/libs/openssl/compile -j"$(nproc)" || \
-            make package/libs/openssl/compile V=s
+          # SDK defconfig enables the devcrypto engine, whose cryptodev.h
+          # kernel header is not in the SDK; we only need libssl headers.
+          make package/libs/openssl/compile CONFIG_PACKAGE_libopenssl-devcrypto= CONFIG_OPENSSL_ENGINE_BUILTIN_DEVCRYPTO= -j"$(nproc)" || \
+            make package/libs/openssl/compile CONFIG_PACKAGE_libopenssl-devcrypto= CONFIG_OPENSSL_ENGINE_BUILTIN_DEVCRYPTO= V=s
           for pkg in adguardhome mosdns smartdns luci-app-nestingdns; do
               echo "=== building $pkg"
             make "package/nestingdns/$pkg/compile" -j"$(nproc)" || \
