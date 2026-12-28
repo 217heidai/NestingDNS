@@ -63,7 +63,7 @@ jobs:
           # for this target
           for ver in $(curl -fsSL "$BASE/" | grep -oE "$SERIES\.[0-9]+" | sort -uV | tail -3 | tac); do
             sdk=$(curl -fsSL "$BASE/$ver/targets/${{ matrix.target }}/" 2>/dev/null \
-              | grep -oE "immortalwrt-sdk-$ver-[^[:space:]]*\.tar\.zst" | head -1 || true)
+              | grep -oE "immortalwrt-sdk-$ver-[A-Za-z0-9._-]*\.tar\.zst" | head -1 || true)
             if [ -n "$sdk" ]; then break; fi
           done
           [ -n "$sdk" ] || { echo "no $SERIES SDK found for ${{ matrix.target }}"; exit 1; }
