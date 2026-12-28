@@ -93,6 +93,11 @@ jobs:
             echo "CONFIG_PACKAGE_$pkg=m" >> .config
           done
           make defconfig
+          # SDK defconfig enables the devcrypto engine, whose cryptodev.h
+          # kernel header is not in the SDK; we only need libssl headers.
+          # Disable it in .config so dependency rebuilds stay consistent.
+          sed -i 's/^CONFIG_PACKAGE_libopenssl-devcrypto=.*/# CONFIG_PACKAGE_libopenssl-devcrypto is not set/; s/^CONFIG_OPENSSL_ENGINE_BUILTIN_DEVCRYPTO=.*/# CONFIG_OPENSSL_ENGINE_BUILTIN_DEVCRYPTO is not set/' .config
+          grep -i devcrypto .config || true
 
       - name: Compile packages
         working-directory: sdk
@@ -100,10 +105,8 @@ jobs:
           set -e
           # SDK package/compile does not build runtime deps first; smartdns
           # needs libopenssl headers in staging.
-          # SDK defconfig enables the devcrypto engine, whose cryptodev.h
-          # kernel header is not in the SDK; we only need libssl headers.
-          make package/libs/openssl/compile CONFIG_PACKAGE_libopenssl-devcrypto= CONFIG_OPENSSL_ENGINE_BUILTIN_DEVCRYPTO= -j"$(nproc)" || \
-            make package/libs/openssl/compile CONFIG_PACKAGE_libopenssl-devcrypto= CONFIG_OPENSSL_ENGINE_BUILTIN_DEVCRYPTO= V=s
+          make package/libs/openssl/compile -j"$(nproc)" || \
+            make package/libs/openssl/compile V=s
           for pkg in adguardhome mosdns smartdns luci-app-nestingdns; do
               echo "=== building $pkg"
             make "package/nestingdns/$pkg/compile" -j"$(nproc)" || \
