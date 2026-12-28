@@ -77,6 +77,10 @@ jobs:
           set -e
           ./scripts/feeds update packages luci
           ./scripts/feeds install luci-base golang curl ca-bundle libopenssl
+          # AdGuard Home 1.0.3 go.mod needs go >= 1.27.5, branch feeds ship older Go;
+          # let the host Go fetch the required toolchain instead of failing.
+          sed -i 's/GOTOOLCHAIN=local/GOTOOLCHAIN=auto/' feeds/packages/lang/golang/golang-package.mk
+          grep -n GOTOOLCHAIN feeds/packages/lang/golang/golang-package.mk
           sh "$GITHUB_WORKSPACE/packages/install.sh" "$PWD"
           for pkg in adguardhome mosdns smartdns luci-app-nestingdns; do
             echo "CONFIG_PACKAGE_$pkg=m" >> .config
