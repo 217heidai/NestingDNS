@@ -1,7 +1,8 @@
 # Vendored from immortalwrt/packages net/smartdns @ 2ae29a3b (2026-12-23).
 # Local change: rust includes are optional (-include) so the smartdns server
 # builds with release SDKs that lack include/rust-*.mk; smartdns-ui needs a
-# tree that provides them.
+# tree that provides them, and its BuildPackage is only evaluated when
+# selected (otherwise install fails on the missing .so).
 # smartdns-ui subpackage is optional (needs node/host + rust); NestingDNS
 # only needs the smartdns server, select smartdns-ui only for its dashboard.
 # SPDX-License-Identifier: GPL-3.0-or-later
@@ -136,4 +137,6 @@ define Package/smartdns-ui/install
 endef
 
 $(eval $(call BuildPackage,smartdns))
-$(eval $(call BuildPackage,smartdns-ui))
+ifneq ($(CONFIG_PACKAGE_smartdns-ui),)
+  $(eval $(call BuildPackage,smartdns-ui))
+endif
