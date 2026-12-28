@@ -100,6 +100,14 @@ jobs:
           # and the SDK has no lua headers for the lua variant.
           sed -i 's/^CONFIG_PACKAGE_libopenssl-devcrypto=.*/# CONFIG_PACKAGE_libopenssl-devcrypto is not set/; s/^CONFIG_OPENSSL_ENGINE_BUILTIN_DEVCRYPTO=.*/# CONFIG_OPENSSL_ENGINE_BUILTIN_DEVCRYPTO is not set/; s/^CONFIG_PACKAGE_liblucihttp-lua=.*/# CONFIG_PACKAGE_liblucihttp-lua is not set/' .config
           grep -iE 'devcrypto|lucihttp-lua' .config || true
+          # luci-app is arch-all packaging; building luci-base's runtime
+          # deps (rpcd/ucode/lucihttp/curl...) needs core headers the SDK
+          # lacks. Unselect them: ipk metadata deps come from the Makefile,
+          # .config selection only drives the build graph.
+          for sym in liblucihttp liblucihttp-ucode rpcd rpcd-mod-file rpcd-mod-luci rpcd-mod-ucode cgi-io ucode libucode ucode-mod-fs ucode-mod-uci ucode-mod-ubus ucode-mod-math ucode-mod-html curl libcurl; do
+            sed -i "s/^CONFIG_PACKAGE_$sym=.*/# CONFIG_PACKAGE_$sym is not set/" .config
+      done
+      grep -E '^CONFIG_PACKAGE_(luci-base|luci-app-nestingdns)=' .config
 
       - name: Compile packages
         working-directory: sdk
