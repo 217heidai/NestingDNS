@@ -117,11 +117,17 @@ jobs:
           # needs libopenssl headers in staging.
           make package/libs/openssl/compile -j"$(nproc)" || \
             make package/libs/openssl/compile V=s
-          for pkg in adguardhome mosdns smartdns luci-app-nestingdns; do
+          for pkg in adguardhome mosdns smartdns; do
               echo "=== building $pkg"
             make "package/nestingdns/$pkg/compile" -j"$(nproc)" || \
               make "package/nestingdns/$pkg/compile" V=s
           done
+          # luci-app is arch-all packaging. The toplevel dependency graph
+          # would build luci-base's runtime deps (lucihttp/ucode/rpcd...)
+          # whose core headers the SDK lacks, so build the package dir
+          # directly. ipk Depends metadata still comes from its Makefile.
+          echo "=== building luci-app-nestingdns"
+          TOPDIR="$PWD" make -C package/nestingdns/luci-app-nestingdns compile V=s
 
       - name: Collect packages
         run: |
