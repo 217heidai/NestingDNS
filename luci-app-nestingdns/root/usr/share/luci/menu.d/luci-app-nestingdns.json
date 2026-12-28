@@ -1,0 +1,8 @@
+{
+	"admin/services/nestingdns": {
+		"title": "NestingDNS",
+		"order": 60,
+		"action": { "type": "view", "path": "nestingdns/nestingdns" },
+		"depends": { "acl": [ "luci-app-nestingdns" ], "uci": { "nestingdns": true } }
+	}
+}

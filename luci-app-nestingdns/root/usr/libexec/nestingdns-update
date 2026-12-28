@@ -1,0 +1,19 @@
+#!/bin/sh
+# Download split-rule files into /etc/nestingdns/site, then restart nestingdns
+# (mosdns loads rules at startup). --no-restart for first-start fetch.
+SITE=/etc/nestingdns/site
+TMP=/tmp/nestingdns-update
+BASE=https://ghfast.top/https://raw.githubusercontent.com/217heidai/RoutingRules/main/rules
+mkdir -p "$SITE" "$TMP"
+changed=0
+for f in direct.txt proxy.txt private.txt ipv4_china.txt ipv4_cloudflare.txt; do
+	if curl -fsSL --max-time 60 "$BASE/$f" -o "$TMP/$f" && [ "$(wc -l < "$TMP/$f")" -ge 2 ] && ! grep -qi '<html' "$TMP/$f"; then
+		if ! cmp -s "$TMP/$f" "$SITE/$f"; then mv "$TMP/$f" "$SITE/$f"; changed=1; fi
+	else
+		logger -t nestingdns "update $f failed, keeping old file"
+	fi
+done
+rm -rf "$TMP"
+[ "$1" = "--no-restart" ] && exit 0
+[ "$changed" = 1 ] && /etc/init.d/nestingdns restart
+exit 0

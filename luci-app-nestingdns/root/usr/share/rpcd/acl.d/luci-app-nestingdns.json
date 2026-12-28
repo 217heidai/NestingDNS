@@ -1,0 +1,24 @@
+{
+	"luci-app-nestingdns": {
+		"description": "Grant access to NestingDNS",
+		"read": {
+			"uci": [ "nestingdns" ],
+			"file": {
+				"/etc/nestingdns/site/direct_custom.txt": [ "read" ],
+				"/etc/nestingdns/site/proxy_custom.txt": [ "read" ],
+				"/etc/nestingdns/site/hosts.txt": [ "read" ]
+			},
+			"ubus": { "service": [ "list" ] }
+		},
+		"write": {
+			"uci": [ "nestingdns" ],
+			"file": {
+				"/etc/nestingdns/site/direct_custom.txt": [ "write" ],
+				"/etc/nestingdns/site/proxy_custom.txt": [ "write" ],
+				"/etc/nestingdns/site/hosts.txt": [ "write" ],
+				"/usr/libexec/nestingdns-update": [ "exec" ],
+				"/etc/init.d/nestingdns": [ "exec" ]
+			}
+		}
+	}
+}

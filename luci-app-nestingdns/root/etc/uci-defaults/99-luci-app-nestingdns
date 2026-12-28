@@ -1,0 +1,8 @@
+#!/bin/sh
+# file modes may be lost when the package source is fetched as a snapshot
+chmod +x /etc/init.d/nestingdns /usr/libexec/nestingdns-update 2>/dev/null
+# cron: daily rule update, schedule from UCI (default 04:00)
+schedule=$(uci -q get nestingdns.main.schedule || echo '0 4 * * *')
+grep -q nestingdns-update /etc/crontabs/root 2>/dev/null || \
+	echo "$schedule /usr/libexec/nestingdns-update" >> /etc/crontabs/root
+exit 0
