@@ -106,8 +106,8 @@ jobs:
           # .config selection only drives the build graph.
           for sym in liblucihttp liblucihttp-ucode rpcd rpcd-mod-file rpcd-mod-luci rpcd-mod-ucode cgi-io ucode libucode ucode-mod-fs ucode-mod-uci ucode-mod-ubus ucode-mod-math ucode-mod-html curl libcurl; do
             sed -i "s/^CONFIG_PACKAGE_$sym=.*/# CONFIG_PACKAGE_$sym is not set/" .config
-      done
-      grep -E '^CONFIG_PACKAGE_(luci-base|luci-app-nestingdns)=' .config
+          done
+          grep -E '^CONFIG_PACKAGE_(luci-base|luci-app-nestingdns)=' .config
 
       - name: Compile packages
         working-directory: sdk
