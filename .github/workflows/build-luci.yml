@@ -133,7 +133,9 @@ jobs:
         run: |
           set -e
           mkdir -p out
-          find sdk/bin/packages -path '*nestingdns*' -name '*.${{ matrix.ext }}' -exec cp -v {} out/ \;
+          for pkg in adguardhome mosdns smartdns luci-app-nestingdns; do
+            find sdk/bin/packages \( -name "${pkg}_*.${{ matrix.ext }}" -o -name "${pkg}-*.${{ matrix.ext }}" \) -exec cp -v {} out/ \;
+          done
           ls -l out
           for pkg in adguardhome mosdns smartdns luci-app-nestingdns; do
             ls out/${pkg}_*.${{ matrix.ext }} out/${pkg}-*.${{ matrix.ext }} >/dev/null 2>&1 || \
