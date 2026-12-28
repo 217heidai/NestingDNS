@@ -22,10 +22,7 @@
 | `luci-app-adguardhome` / `luci-app-smartdns` | ✅ 官方 luci feed | ✅ | 本应用不用装，装了也别启用对应服务 |
 | `luci-app-mosdns` | ❌ 官方 luci 没有 | ❌（第三方 sbwml） | 不依赖 |
 
-**唯一的缺口是官方 OpenWrt 没有 mosdns。** 两个解法，二选一：
-
-1. 目标定 ImmortalWrt（本分支默认）：feed 里直接有 mosdns，零额外维护。
-2. 要支持官方 OpenWrt：在本仓库加一个 `mosdns/` 包目录，照 ImmortalWrt 的 Makefile 抄（GPL-3.0，Go 构建约 40 行），随 luci-app 一起放进 feed。维护成本是 mosdns 发版时改版本号和 hash。
+**唯一的缺口是官方 OpenWrt 没有 mosdns。** 解法（2026-12-28 定）：三个包的定义全部自带在本仓库 `../packages/`（照 ImmortalWrt packages feed 原样 vendoring，来源和本地改动见 `../packages/README.md`），自己编译，官方 OpenWrt 和 ImmortalWrt 都能编，版本自己控制。维护成本是上游发版时手动同步三个目录。
 
 ## 结构
 
@@ -59,16 +56,18 @@ luci-app-nestingdns/
 - **分流规则不进包**，首次启动和 cron 每日由 `nestingdns-update` 下载（和 Docker 版一致），下载失败保留旧文件。
 - **配置双份维护是已知代价**：`root/etc/nestingdns/conf/` 是 Docker 版 `nestingdns/default/conf/` 的路径适配副本。改配置要两边同步，或后续写个脚本从 Docker 版生成。先手动，量小。
 
-## 编译与安装（ImmortalWrt 为例，未验证）
+## 编译与安装（未验证）
+
+三个依赖包自带在 `../packages/`，编译方式和一键放入源码树的脚本见 `../packages/README.md`。简版：
 
 ```bash
-# 在 ImmortalWrt 源码树里
-git clone -b luci https://github.com/217heidai/NestingDNS package/nestingdns-src
-cp -r package/nestingdns-src/luci-app-nestingdns package/
+# 在 ImmortalWrt/OpenWrt 源码树里
 ./scripts/feeds update packages luci
-./scripts/feeds install adguardhome mosdns smartdns
-make menuconfig   # LuCI -> Applications -> luci-app-nestingdns
-make package/luci-app-nestingdns/compile V=s
+./scripts/feeds install luci-base golang
+git clone -b luci https://github.com/217heidai/NestingDNS /tmp/nestingdns
+sh /tmp/nestingdns/packages/install.sh "$PWD"
+make menuconfig   # Network: adguardhome/mosdns/smartdns; LuCI -> Applications -> luci-app-nestingdns
+make package/nestingdns/luci-app-nestingdns/compile V=s
 # 产物 ipk/apk 拷到路由器安装，或直接编进固件
 ```
 
@@ -86,9 +85,9 @@ AdGuard Home 和 MosDNS 都是 Go 二进制，两个加 SmartDNS，闪存占用�
 4. LuCI 页面状态显示、自定义名单读写、更新按钮的 ACL 是否够用。
 5. 与 dnsmasq 两种接入方式下局域网解析、AdGuard 客户端识别。
 6. sysupgrade 后 `/etc/nestingdns` 保留、cron 条目不重复。
-7. SmartDNS UI 插件：feed 版 smartdns 是否带 `smartdns_ui.so` 和 wwwroot 未核，配置里 plugin 行保持注释，默认不开。
+7. SmartDNS UI 插件：自带 smartdns 包的 `smartdns-ui` 子包提供 `/usr/lib/smartdns_ui.so` 和 `/usr/share/smartdns/wwwroot`，与配置里注释的 plugin 路径已对齐；默认不选该子包，面板不开。
 
 ## 跳过 / 风险
 
-- 跳过：i18n po 文件（页面英文字符串 + 后续补 zh_Hans）、AdGuard/MosDNS/SmartDNS 参数表单化、自动 dnsmasq 接管、官方 OpenWrt 的 mosdns 包（见上二选一）。
+- 跳过：i18n po 文件（页面英文字符串 + 后续补 zh_Hans）、AdGuard/MosDNS/SmartDNS 参数表单化、自动 dnsmasq 接管、CI 自动编译出包。
 - 风险：骨架未编译未真机跑，Makefile 的 `include $(TOPDIR)/feeds/luci/luci.mk` 写法适用于把包放在源码树 `package/` 下；若作为 feed 发布，路径要改 `../../luci.mk` 形式并在 feed 里放对位置。
