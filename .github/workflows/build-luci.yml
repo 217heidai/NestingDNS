@@ -138,8 +138,8 @@ jobs:
           done
           ls -l out
           for pkg in adguardhome mosdns smartdns luci-app-nestingdns; do
-            ls out/${pkg}_*.${{ matrix.ext }} out/${pkg}-*.${{ matrix.ext }} >/dev/null 2>&1 || \
-              { echo "missing $pkg ${{ matrix.ext }}"; exit 1; }
+            found=$(find out -maxdepth 1 \( -name "${pkg}_*.${{ matrix.ext }}" -o -name "${pkg}-*.${{ matrix.ext }}" \) -print -quit)
+            [ -n "$found" ] || { echo "missing $pkg ${{ matrix.ext }}"; exit 1; }
           done
 
       - uses: actions/upload-artifact@v4
