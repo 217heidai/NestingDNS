@@ -96,8 +96,10 @@ jobs:
           # SDK defconfig enables the devcrypto engine, whose cryptodev.h
           # kernel header is not in the SDK; we only need libssl headers.
           # Disable it in .config so dependency rebuilds stay consistent.
-          sed -i 's/^CONFIG_PACKAGE_libopenssl-devcrypto=.*/# CONFIG_PACKAGE_libopenssl-devcrypto is not set/; s/^CONFIG_OPENSSL_ENGINE_BUILTIN_DEVCRYPTO=.*/# CONFIG_OPENSSL_ENGINE_BUILTIN_DEVCRYPTO is not set/' .config
-          grep -i devcrypto .config || true
+          # Same for liblucihttp-lua: luci-base only needs the ucode variant,
+          # and the SDK has no lua headers for the lua variant.
+          sed -i 's/^CONFIG_PACKAGE_libopenssl-devcrypto=.*/# CONFIG_PACKAGE_libopenssl-devcrypto is not set/; s/^CONFIG_OPENSSL_ENGINE_BUILTIN_DEVCRYPTO=.*/# CONFIG_OPENSSL_ENGINE_BUILTIN_DEVCRYPTO is not set/; s/^CONFIG_PACKAGE_liblucihttp-lua=.*/# CONFIG_PACKAGE_liblucihttp-lua is not set/' .config
+          grep -iE 'devcrypto|lucihttp-lua' .config || true
 
       - name: Compile packages
         working-directory: sdk
