@@ -81,6 +81,13 @@ jobs:
           # let the host Go fetch the required toolchain instead of failing.
           sed -i 's/GOTOOLCHAIN=local/GOTOOLCHAIN=auto/' feeds/packages/lang/golang/golang-package.mk
           grep -n GOTOOLCHAIN feeds/packages/lang/golang/golang-package.mk
+          # SDK ships no core package sources or target headers; smartdns
+          # needs libopenssl. Fetch its package definition from the matching
+          # ImmortalWrt branch and drop it into the SDK tree.
+          git clone -q --depth 1 -b openwrt-${{ matrix.version }} --filter=blob:none --sparse https://github.com/immortalwrt/immortalwrt /tmp/iw
+          git -C /tmp/iw sparse-checkout set package/libs/openssl
+          mkdir -p package/libs
+          cp -r /tmp/iw/package/libs/openssl package/libs/openssl
           sh "$GITHUB_WORKSPACE/packages/install.sh" "$PWD"
           for pkg in adguardhome mosdns smartdns luci-app-nestingdns; do
             echo "CONFIG_PACKAGE_$pkg=m" >> .config
