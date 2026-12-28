@@ -93,8 +93,8 @@ jobs:
           set -e
           # SDK package/compile does not build runtime deps first; smartdns
           # needs libopenssl headers in staging.
-          make package/feeds/packages/openssl/compile -j"$(nproc)" || \
-            make package/feeds/packages/openssl/compile V=s
+          make package/libs/openssl/compile -j"$(nproc)" || \
+            make package/libs/openssl/compile V=s
           for pkg in adguardhome mosdns smartdns luci-app-nestingdns; do
               echo "=== building $pkg"
             make "package/nestingdns/$pkg/compile" -j"$(nproc)" || \
