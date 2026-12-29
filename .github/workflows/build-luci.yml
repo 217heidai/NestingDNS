@@ -165,7 +165,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -e
-          tag=luci-$(date -u +%Y%m%d)-${{ matrix.version }}-${{ matrix.arch }}
+          tag=luci-${{ matrix.version }}-${{ matrix.arch }}-$(date -u +%Y%m%d)
           cd out && sha256sum *.${{ matrix.ext }} > SHA256SUMS && cd ..
           gh release view "$tag" >/dev/null 2>&1 || \
             gh release create "$tag" --title "NestingDNS LuCI ${{ matrix.version }} ${{ matrix.arch }}" --notes "adguardhome + mosdns + smartdns + luci-app-nestingdns package set, built from luci branch."
