@@ -3,7 +3,7 @@
 # (mosdns loads rules at startup). --no-restart for first-start fetch.
 SITE=/etc/nestingdns/site
 TMP=/tmp/nestingdns-update
-BASE=https://ghfast.top/https://raw.githubusercontent.com/217heidai/RoutingRules/main/rules
+BASE=https://gh-proxy.com/https://raw.githubusercontent.com/217heidai/RoutingRules/main/rules
 # single instance: button mashing / cron overlap must not race on $TMP
 exec 9>/tmp/nestingdns-update.lock
 flock -n 9 || { echo "update already running" >&2; exit 0; }
