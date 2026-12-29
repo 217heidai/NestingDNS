@@ -65,8 +65,8 @@ function refreshStatus() {
 
 function tailLog(path) {
 	return fs.read(path).then(function(txt) {
-		var lines = txt.split('\n');
-		return lines.slice(-101).join('\n');
+		var lines = txt.split('\n').filter(function(l) { return l.length; });
+		return lines.slice(-100).reverse().join('\n');
 	}).catch(function(e) {
 		return _('No log yet (service disabled, or tmpfs cleared on reboot)') +
 			(e && e.message ? ' [' + e.message + ']' : '');
