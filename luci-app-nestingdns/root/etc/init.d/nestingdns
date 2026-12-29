@@ -55,7 +55,7 @@ start_service() {
 	procd_close_instance
 
 	procd_open_instance mosdns
-	procd_set_param env TZ=CST-8
+	procd_set_param env TZ=Asia/Shanghai
 	procd_set_param command /usr/bin/mosdns start -c "$CONF/mosdns.yaml" -d "$WORK/mosdns"
 	procd_set_param respawn 3600 5 0
 	procd_set_param stdout 1
@@ -63,7 +63,7 @@ start_service() {
 	procd_close_instance
 
 	procd_open_instance adguardhome
-	procd_set_param env TZ=CST-8
+	procd_set_param env TZ=Asia/Shanghai
 	procd_set_param command /usr/bin/AdGuardHome --no-check-update -c "$CONF/adguardhome.yaml" -w "$WORK/adguardhome"
 	procd_set_param respawn 3600 5 0
 	procd_set_param stdout 1
