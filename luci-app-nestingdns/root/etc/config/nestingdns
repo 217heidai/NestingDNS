@@ -1,4 +1,5 @@
 config nestingdns 'main'
 	option enabled '0'
+	option takeover '0'
 	option schedule '0 4 * * *'
 	option proxy_server ''

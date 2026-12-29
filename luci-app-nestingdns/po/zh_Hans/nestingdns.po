@@ -161,3 +161,9 @@ msgstr "暂无日志"
 
 msgid "Failed to read syslog"
 msgstr "读取系统日志失败"
+
+msgid "Take over system DNS"
+msgstr "接管系统 DNS"
+
+msgid "dnsmasq upstream becomes 127.0.0.1#4053; passwall DNS redirect/chinadns-ng is turned off and SmartDNS fills psw_chn/psw_gfw nftsets instead. Turning off restores the previous settings. Save & Apply restarts dnsmasq and passwall."
+msgstr "dnsmasq 上游改为 127.0.0.1#4053；关闭 passwall DNS 重定向/chinadns-ng，改由 SmartDNS 填充 psw_chn/psw_gfw nftset。关闭开关自动恢复原设置。保存应用会重启 dnsmasq 和 passwall。"

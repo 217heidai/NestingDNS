@@ -107,6 +107,10 @@ return view.extend({
 			_('Turning off stops all three processes; revert the dnsmasq upstream first or LAN DNS breaks.'));
 		o.rmempty = false;
 
+		o = s.taboption('settings', form.Flag, 'takeover', _('Take over system DNS'),
+			_('dnsmasq upstream becomes 127.0.0.1#4053; passwall DNS redirect/chinadns-ng is turned off and SmartDNS fills psw_chn/psw_gfw nftsets instead. Turning off restores the previous settings. Save & Apply restarts dnsmasq and passwall.'));
+		o.rmempty = false;
+
 		o = s.taboption('settings', form.Value, 'proxy_server', _('Proxy for gfw group'),
 			_('e.g. socks5://127.0.0.1:1081, empty = direct. Applied to smartdns.conf on restart.'));
 		o.rmempty = true;

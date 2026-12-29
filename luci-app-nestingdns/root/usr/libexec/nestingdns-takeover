@@ -1,0 +1,60 @@
+#!/bin/sh
+# Take over system DNS: dnsmasq upstream -> AdGuard :4053, passwall DNS
+# redirect/chinadns-ng off (SmartDNS fills psw_chn/psw_gfw nftsets instead,
+# see init script). "off" restores the backed-up settings.
+BACKUP=/etc/nestingdns/takeover-backup
+
+case "$1" in
+on)
+	# already applied: do not restart dnsmasq/passwall on every service restart
+	[ -f "$BACKUP" ] && [ "$(uci -q get dhcp.@dnsmasq[0].server)" = "127.0.0.1#4053" ] && exit 0
+	[ -f "$BACKUP" ] || {
+		{
+			echo "dhcp_server='$(uci -q get dhcp.@dnsmasq[0].server)'"
+			echo "dhcp_noresolv='$(uci -q get dhcp.@dnsmasq[0].noresolv)'"
+			echo "pw_dns_redirect='$(uci -q get passwall.@global[0].dns_redirect)'"
+			echo "pw_dnsmasq_redirect='$(uci -q get passwall.@global[0].dnsmasq_dns_redirect)'"
+		} > "$BACKUP"
+	}
+	uci -q delete dhcp.@dnsmasq[0].server
+	uci add_list dhcp.@dnsmasq[0].server='127.0.0.1#4053'
+	uci set dhcp.@dnsmasq[0].noresolv='1'
+	uci commit dhcp
+	if uci -q get passwall.@global[0] >/dev/null; then
+		uci set passwall.@global[0].dns_redirect='0'
+		uci set passwall.@global[0].dnsmasq_dns_redirect='0'
+		uci commit passwall
+	fi
+	/etc/init.d/dnsmasq restart
+	[ -x /etc/init.d/passwall ] && /etc/init.d/passwall restart
+	logger -t nestingdns "system DNS takeover on"
+	;;
+off)
+	[ -f "$BACKUP" ] || exit 0
+	. "$BACKUP"
+	uci -q delete dhcp.@dnsmasq[0].server
+	for s in $dhcp_server; do uci add_list dhcp.@dnsmasq[0].server="$s"; done
+	if [ -n "$dhcp_noresolv" ]; then
+		uci set dhcp.@dnsmasq[0].noresolv="$dhcp_noresolv"
+	else
+		uci -q delete dhcp.@dnsmasq[0].noresolv
+	fi
+	uci commit dhcp
+	if uci -q get passwall.@global[0] >/dev/null; then
+		[ -n "$pw_dns_redirect" ] && uci set passwall.@global[0].dns_redirect="$pw_dns_redirect"
+		[ -n "$pw_dnsmasq_redirect" ] && uci set passwall.@global[0].dnsmasq_dns_redirect="$pw_dnsmasq_redirect"
+		uci commit passwall
+	fi
+	rm -f "$BACKUP"
+	/etc/init.d/dnsmasq restart
+	[ -x /etc/init.d/passwall ] && /etc/init.d/passwall restart
+	logger -t nestingdns "system DNS takeover off, settings restored"
+	;;
+status)
+	[ -f "$BACKUP" ] && echo on || echo off
+	;;
+*)
+	echo "usage: $0 on|off|status" >&2
+	exit 1
+	;;
+esac
