@@ -44,14 +44,14 @@ jobs:
             arch: aarch64_cortex-a53
             target: mediatek/filogic
             ext: apk
-        - version: '24.10'
-        arch: aarch64_generic
-        target: armsr/armv8
-        ext: ipk
-    - version: '25.12'
-    arch: aarch64_generic
-    target: armsr/armv8
-    ext: apk
+          - version: '24.10'
+            arch: aarch64_generic
+            target: armsr/armv8
+            ext: ipk
+          - version: '25.12'
+            arch: aarch64_generic
+            target: armsr/armv8
+            ext: apk
     steps:
       - uses: actions/checkout@v4
 
