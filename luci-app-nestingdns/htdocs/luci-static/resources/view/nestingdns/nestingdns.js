@@ -194,7 +194,7 @@ return view.extend({
 		o = s.taboption('status', form.Button, '_trace', _('Trace'));
 		o.inputtitle = _('Trace');
 		o.onclick = function() {
-			var input = document.querySelector('input[id$="-_trace_domain"]');
+			var input = document.querySelector('input[id$="_trace_domain"]');
 			var domain = input ? input.value.trim() : '';
 			var out = document.getElementById('nd-trace-out');
 			if (!/^[A-Za-z0-9._-]+$/.test(domain)) {
@@ -227,7 +227,7 @@ return view.extend({
 		o = s.taboption('status', form.Button, '_log_refresh', _('Refresh log'));
 		o.inputtitle = _('Refresh');
 		o.onclick = function() {
-			var sel = document.querySelector('select[id$="-_log_app"]');
+			var sel = document.querySelector('select[id$="_log_app"]');
 			return loadLog(sel ? sel.value : 'mosdns');
 		};
 
