@@ -35,11 +35,11 @@ mkdir -p /tmp/nestingdns
 
 # site 文件下载
 echo `date "+%Y/%m/%d %H:%M:%S"`' [info] update site file'
-update_site direct.txt https://ghfast.top/https://raw.githubusercontent.com/217heidai/RoutingRules/main/rules/direct.txt
-update_site proxy.txt https://ghfast.top/https://raw.githubusercontent.com/217heidai/RoutingRules/main/rules/proxy.txt
-update_site private.txt https://ghfast.top/https://raw.githubusercontent.com/217heidai/RoutingRules/main/rules/private.txt
-update_site ipv4_china.txt https://ghfast.top/https://raw.githubusercontent.com/217heidai/RoutingRules/main/rules/ipv4_china.txt
-update_site ipv4_cloudflare.txt https://ghfast.top/https://raw.githubusercontent.com/217heidai/RoutingRules/main/rules/ipv4_cloudflare.txt
+update_site direct.txt https://gh-proxy.com/https://raw.githubusercontent.com/217heidai/RoutingRules/main/rules/direct.txt
+update_site proxy.txt https://gh-proxy.com/https://raw.githubusercontent.com/217heidai/RoutingRules/main/rules/proxy.txt
+update_site private.txt https://gh-proxy.com/https://raw.githubusercontent.com/217heidai/RoutingRules/main/rules/private.txt
+update_site ipv4_china.txt https://gh-proxy.com/https://raw.githubusercontent.com/217heidai/RoutingRules/main/rules/ipv4_china.txt
+update_site ipv4_cloudflare.txt https://gh-proxy.com/https://raw.githubusercontent.com/217heidai/RoutingRules/main/rules/ipv4_cloudflare.txt
 
 # 重启 mosdns
 echo `date "+%Y/%m/%d %H:%M:%S"`' [info] restart mosdns: '`/nestingdns/bin/mosdns version`
