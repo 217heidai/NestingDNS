@@ -82,14 +82,7 @@ start_service() {
 	fi
 }
 
-# stop front-to-back: AdGuard Home -> MosDNS -> SmartDNS
-stop_service() {
-	for inst in adguardhome mosdns smartdns; do
-		ubus call service delete "{\"name\":\"nestingdns\",\"instance\":\"$inst\"}" 2>/dev/null
-		sleep 1
-	done
-}
-
+# stop: procd sends SIGTERM to all instances concurrently (term_timeout 10)
 service_triggers() {
 	procd_add_reload_trigger nestingdns
 }
