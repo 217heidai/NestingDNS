@@ -184,6 +184,8 @@ return view.extend({
 		o = s.taboption('status', form.Value, '_trace_domain', _('Domain trace'),
 			_('Search one domain across AdGuard querylog, MosDNS and SmartDNS audit logs. Correlation is by domain and time; cache hits have no downstream records.'));
 		o.rmempty = true;
+		o.write = function() {};
+		o.remove = function() {};
 
 		o = s.taboption('status', form.Button, '_trace', _('Trace'));
 		o.inputtitle = _('Trace');
@@ -214,6 +216,8 @@ return view.extend({
 		o.value('adguardhome', 'AdGuard Home');
 		o.default = 'mosdns';
 		o.rmempty = true;
+		o.write = function() {};
+		o.remove = function() {};
 		o.onchange = function(ev, section_id, value) { loadLog(value); };
 
 		o = s.taboption('status', form.Button, '_log_refresh', _('Refresh log'));
