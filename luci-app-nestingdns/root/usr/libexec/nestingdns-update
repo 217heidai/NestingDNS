@@ -4,6 +4,9 @@
 SITE=/etc/nestingdns/site
 TMP=/tmp/nestingdns-update
 BASE=https://ghfast.top/https://raw.githubusercontent.com/217heidai/RoutingRules/main/rules
+# single instance: button mashing / cron overlap must not race on $TMP
+exec 9>/tmp/nestingdns-update.lock
+flock -n 9 || { echo "update already running" >&2; exit 0; }
 mkdir -p "$SITE" "$TMP"
 changed=0
 for f in direct.txt proxy.txt private.txt ipv4_china.txt ipv4_cloudflare.txt; do
