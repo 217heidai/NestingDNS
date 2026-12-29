@@ -6,7 +6,9 @@
 			"file": {
 				"/etc/nestingdns/site/direct_custom.txt": [ "read" ],
 				"/etc/nestingdns/site/proxy_custom.txt": [ "read" ],
-				"/etc/nestingdns/site/hosts.txt": [ "read" ]
+				"/etc/nestingdns/site/hosts.txt": [ "read" ],
+				"/var/log/nestingdns/mosdns.log": [ "read" ],
+				"/var/log/nestingdns/smartdns.log": [ "read" ]
 			},
 			"ubus": { "service": [ "list" ] }
 		},
@@ -17,6 +19,8 @@
 				"/etc/nestingdns/site/proxy_custom.txt": [ "write" ],
 				"/etc/nestingdns/site/hosts.txt": [ "write" ],
 				"/usr/libexec/nestingdns-update": [ "exec" ],
+				"/usr/libexec/nestingdns-trace": [ "exec" ],
+				"/sbin/logread": [ "exec" ],
 				"/etc/init.d/nestingdns": [ "exec" ]
 			}
 		}

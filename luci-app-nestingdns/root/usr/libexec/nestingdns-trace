@@ -1,0 +1,19 @@
+#!/bin/sh
+# Domain trace: grep one domain across the three apps' logs.
+# Usage: nestingdns-trace <domain>   (read-only)
+# Output sections marked ===NAME=== for the LuCI view to split.
+# No common request ID exists across apps; correlation is domain+time.
+LOG=/var/log/nestingdns
+d="$1"
+case "$d" in
+	''|*[!A-Za-z0-9._-]*|.*|*..*) echo "invalid domain" >&2; exit 1 ;;
+esac
+
+echo "===ADGUARD==="
+# querylog is JSON lines; keep the fields that matter via grep on domain
+grep -h -F "\"$d\"" "$LOG"/querylog.json* 2>/dev/null | tail -n 20
+echo "===MOSDNS==="
+grep -h -F "$d" "$LOG/mosdns.log" 2>/dev/null | tail -n 20
+echo "===SMARTDNS==="
+grep -h -F "$d" "$LOG/smartdns-audit.log" 2>/dev/null | tail -n 20
+exit 0
