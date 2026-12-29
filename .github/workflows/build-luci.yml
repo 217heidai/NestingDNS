@@ -126,6 +126,8 @@ jobs:
           # would build luci-base's runtime deps (lucihttp/ucode/rpcd...)
           # whose core headers the SDK lacks, so build the package dir
           # directly. ipk Depends metadata still comes from its Makefile.
+          make package/feeds/luci/luci-base/host/compile -j"$(nproc)" || make package/feeds/luci/luci-base/host/compile V=s
+          export PATH="$PWD/staging_dir/host/bin:$PATH"
           echo "=== building luci-app-nestingdns"
           TOPDIR="$PWD" make -C package/nestingdns/luci-app-nestingdns compile V=s
 
