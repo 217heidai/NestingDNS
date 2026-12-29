@@ -88,9 +88,19 @@
   `http://<当前 host>:3000`。
 - 服务操作：重启服务按钮（procd restart），点击需二次确认
   （LuCI confirm 弹窗），文案说明重启期间 DNS 短暂中断。
-- 日志：只读等宽文本域，显示 `/var/log/nestingdns/` 下最近日志尾部
-  （实现时定行数，建议 100 行），带「刷新」按钮；无日志时显示
-  「暂无日志（服务未启用或日志在 tmpfs 重启后清空）」。
+- 日志：三个应用各有日志文件，日志区顶部用分段选择器切换，
+  默认显示 MosDNS（分流中枢，排障最常看）：
+  - MosDNS：`/var/log/nestingdns/mosdns.log`（mosdns.yaml log.file）
+  - SmartDNS：`/var/log/nestingdns/smartdns.log`（smartdns.conf log-file）
+  - AdGuard Home：运行日志走 stderr → procd/syslog，无独立文件；
+    页面显示 syslog 中 AdGuardHome 相关行（logread 过滤），
+    或实现时给 procd instance 加 stdout/stderr 落文件再读。
+    查询日志（querylog，dir_path 同目录）不在此显示，看 AdGuard 面板。
+  - SmartDNS audit 日志（smartdns-audit.log）不显示，属查询审计，
+    量大且与 AdGuard 查询日志重叠。
+  只读等宽文本域显示所选日志尾部 100 行，带「刷新」按钮和
+  「自动刷新」开关（默认关，开后 5 秒刷新并保持滚到底部）；
+  文件不存在时显示「暂无日志（服务未启用或 tmpfs 重启后清空）」。
 
 ## 3. 交互与反馈
 
@@ -111,7 +121,7 @@
 | 自定义名单 | `/etc/nestingdns/site/*.txt` | 已有 |
 | 立即更新 | exec `/usr/libexec/nestingdns-update` | 已有，无 loading/失败反馈 |
 | 上次更新结果 | 待定：更新脚本写状态文件（如 `/var/log/nestingdns/update.status`） | 未实现，KPI 先显示「—」 |
-| 日志尾部 | 读 `/var/log/nestingdns/*` | 未实现 |
+| 日志尾部 | mosdns.log / smartdns.log 直读；AdGuard 走 syslog 过滤或 procd 落文件 | 未实现 |
 | 重启服务 | ubus / exec `/etc/init.d/nestingdns restart` | 未实现，需 ACL 放行 |
 | 运行时长 | ubus instance 数据或 /proc/<pid> | 未实现 |
 
