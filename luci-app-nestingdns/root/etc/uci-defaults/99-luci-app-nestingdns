@@ -5,6 +5,7 @@ chmod +x /etc/init.d/nestingdns /usr/libexec/nestingdns-update /usr/libexec/nest
 schedule=$(uci -q get nestingdns.main.schedule || echo '0 4 * * *')
 grep -q nestingdns-update /etc/crontabs/root 2>/dev/null || \
 	echo "$schedule /usr/libexec/nestingdns-update" >> /etc/crontabs/root
-# rpcd caches ACLs at startup; reload so the new acl.d file takes effect
-/etc/init.d/rpcd restart 2>/dev/null
+# rpcd caches ACLs at startup; reload so the new acl.d file takes effect.
+# Background: a synchronous rpcd restart hangs apk post-upgrade on device.
+( sleep 2; /etc/init.d/rpcd restart ) >/dev/null 2>&1 &
 exit 0
