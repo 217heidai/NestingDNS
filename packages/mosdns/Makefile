@@ -23,6 +23,12 @@ PKG_BUILD_DEPENDS:=golang/host
 PKG_BUILD_PARALLEL:=1
 PKG_BUILD_FLAGS:=no-mips16
 
+# UMS9620 (changxing60) is armv8.2-a+dotprod (4xA76+4xA55); only the
+# armsr/aarch64_generic build gets the v8.2 Go tier, a53/x86 stay generic.
+ifeq ($(CONFIG_TARGET_armsr),y)
+GO_PKG_VARS+= GOARM64=v8.2,lse,crypto
+endif
+
 GO_PKG:=github.com/IrineSistiana/mosdns
 GO_PKG_LDFLAGS_X:=main.version=v$(PKG_VERSION)
 

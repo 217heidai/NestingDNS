@@ -106,6 +106,10 @@ ifneq ($(CONFIG_PACKAGE_smartdns-ui),)
 endif
 endef
 
+ifeq ($(CONFIG_TARGET_armsr),y)
+TARGET_CFLAGS+= -march=armv8.2-a+dotprod -mtune=cortex-a76
+endif
+
 define Build/Compile
 	$(call Build/Compile/Default)
 
