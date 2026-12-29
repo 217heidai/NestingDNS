@@ -2,6 +2,7 @@
 # Take over system DNS: dnsmasq upstream -> AdGuard :4053, passwall DNS
 # redirect/chinadns-ng off (SmartDNS fills psw_chn/psw_gfw nftsets instead,
 # see init script). "off" restores the backed-up settings.
+exec 1000>&- 2>/dev/null # never leak procd lock fd to passwall children
 BACKUP=/etc/nestingdns/takeover-backup
 
 case "$1" in
