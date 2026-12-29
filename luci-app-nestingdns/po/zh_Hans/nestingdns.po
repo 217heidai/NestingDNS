@@ -1,0 +1,163 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: zh_Hans\n"
+
+msgid "NestingDNS"
+msgstr "NestingDNS"
+
+msgid "AdGuard Home -> MosDNS -> SmartDNS split DNS. Point dnsmasq upstream to 127.0.0.1#4053, or hand clients this router as DNS. Keep the stock adguardhome/mosdns/smartdns services disabled."
+msgstr "AdGuard Home → MosDNS → SmartDNS 三层分流 DNS。dnsmasq 上游填 127.0.0.1#4053，或 DHCP 直接下发本机为 DNS。原厂 adguardhome/mosdns/smartdns 服务保持禁用。"
+
+msgid "panel"
+msgstr "面板"
+
+msgid "split"
+msgstr "分流"
+
+msgid "mainland"
+msgstr "国内"
+
+msgid "overseas"
+msgstr "海外"
+
+msgid "Loading..."
+msgstr "加载中…"
+
+msgid "Running"
+msgstr "运行中"
+
+msgid "Not running"
+msgstr "未运行"
+
+msgid "Not running (exited abnormally?)"
+msgstr "未运行（异常退出？）"
+
+msgid "dnsmasq upstream"
+msgstr "dnsmasq 上游"
+
+msgid "Failed to get status"
+msgstr "状态获取失败"
+
+msgid "Settings"
+msgstr "设置"
+
+msgid "Custom rules"
+msgstr "自定义规则"
+
+msgid "Status and logs"
+msgstr "状态与日志"
+
+msgid "Enable"
+msgstr "启用"
+
+msgid "Turning off stops all three processes; revert the dnsmasq upstream first or LAN DNS breaks."
+msgstr "关闭后三进程停止；请先改回 dnsmasq 上游，否则全网 DNS 中断。"
+
+msgid "Proxy for gfw group"
+msgstr "gfw 组代理"
+
+msgid "e.g. socks5://127.0.0.1:1081, empty = direct. Applied to smartdns.conf on restart."
+msgstr "如 socks5://127.0.0.1:1081，留空直连。保存后重启生效，写入 smartdns.conf。"
+
+msgid "Expected socks5://host:port or empty"
+msgstr "格式应为 socks5://host:port 或留空"
+
+msgid "Rule update schedule"
+msgstr "规则更新计划"
+
+msgid "Cron expression, default daily 04:00. Takes effect after reinstalling the cron entry."
+msgstr "cron 表达式，默认每日 04:00。改后需重装 cron 条目生效。"
+
+msgid "Expected a 5-field cron expression"
+msgstr "应为五段 cron 表达式"
+
+msgid "Update split rules now"
+msgstr "立即更新分流规则"
+
+msgid "Downloads RoutingRules; on failure the old rules are kept."
+msgstr "下载 RoutingRules，失败保留旧规则。"
+
+msgid "Update"
+msgstr "更新"
+
+msgid "Updating..."
+msgstr "更新中…"
+
+msgid "Rule update finished."
+msgstr "规则更新完成。"
+
+msgid "Rule update failed: "
+msgstr "规则更新失败："
+
+msgid "Keep the stock adguardhome/mosdns/smartdns services disabled to avoid port conflicts."
+msgstr "原厂 adguardhome / mosdns / smartdns 服务保持禁用，避免端口冲突。"
+
+msgid "Custom direct domains"
+msgstr "自定义直连域名"
+
+msgid "Custom proxy domains"
+msgstr "自定义代理域名"
+
+msgid "Custom hosts"
+msgstr "自定义 hosts"
+
+msgid "One entry per line, # for comments. Saved on Apply, effective after restart."
+msgstr "一行一条，# 开头为注释。保存后重启生效。"
+
+msgid "Restart service"
+msgstr "重启服务"
+
+msgid "Apply custom rules now. DNS is briefly interrupted during restart."
+msgstr "立即应用自定义规则。重启期间 DNS 短暂中断。"
+
+msgid "Restart"
+msgstr "重启"
+
+msgid "Service restarted."
+msgstr "服务已重启。"
+
+msgid "AdGuard Home panel"
+msgstr "AdGuard Home 面板"
+
+msgid "Open panel"
+msgstr "打开面板"
+
+msgid "Domain trace"
+msgstr "域名追踪"
+
+msgid "Search one domain across AdGuard querylog, MosDNS and SmartDNS audit logs. Correlation is by domain and time; cache hits have no downstream records."
+msgstr "在 AdGuard 查询日志、MosDNS、SmartDNS 审计日志中检索同一域名。串联靠域名与时间对齐；缓存命中时下游无记录。"
+
+msgid "Trace"
+msgstr "追踪"
+
+msgid "Enter a valid domain first."
+msgstr "请先输入有效域名。"
+
+msgid "Searching..."
+msgstr "检索中…"
+
+msgid "No records found."
+msgstr "未找到记录。"
+
+msgid "Trace failed: "
+msgstr "追踪失败："
+
+msgid "Log"
+msgstr "日志"
+
+msgid "Refresh log"
+msgstr "刷新日志"
+
+msgid "Refresh"
+msgstr "刷新"
+
+msgid "No log yet (service disabled, or tmpfs cleared on reboot)"
+msgstr "暂无日志（服务未启用，或 tmpfs 重启后清空）"
+
+msgid "No log yet"
+msgstr "暂无日志"
+
+msgid "Failed to read syslog"
+msgstr "读取系统日志失败"

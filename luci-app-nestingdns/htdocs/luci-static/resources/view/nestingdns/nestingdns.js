@@ -66,8 +66,9 @@ function tailLog(path) {
 	return fs.read(path).then(function(txt) {
 		var lines = txt.split('\n');
 		return lines.slice(-101).join('\n');
-	}).catch(function() {
-		return _('No log yet (service disabled, or tmpfs cleared on reboot)');
+	}).catch(function(e) {
+		return _('No log yet (service disabled, or tmpfs cleared on reboot)') +
+			(e && e.message ? ' [' + e.message + ']' : '');
 	});
 }
 
