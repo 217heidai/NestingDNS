@@ -10,7 +10,9 @@
 				"/var/log/nestingdns/mosdns.log": [ "read" ],
 				"/var/log/nestingdns/smartdns.log": [ "read" ],
 				"/tmp/log/nestingdns/mosdns.log": [ "read" ],
-				"/tmp/log/nestingdns/smartdns.log": [ "read" ]
+				"/tmp/log/nestingdns/smartdns.log": [ "read" ],
+				"/var/log/nestingdns/adguardhome.log": [ "read" ],
+				"/tmp/log/nestingdns/adguardhome.log": [ "read" ]
 			},
 			"ubus": { "service": [ "list" ], "file": [ "read" ] }
 		},

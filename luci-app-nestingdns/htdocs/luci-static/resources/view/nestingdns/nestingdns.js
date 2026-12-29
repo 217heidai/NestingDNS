@@ -19,6 +19,7 @@ var NODES = [
 	[ 'smartdns', 'SmartDNS', _('mainland') + ' :7053 · gfw :8053 · ' + _('overseas') + ' :6053' ]
 ];
 var LOGS = {
+	adguardhome: '/var/log/nestingdns/adguardhome.log',
 	mosdns: '/var/log/nestingdns/mosdns.log',
 	smartdns: '/var/log/nestingdns/smartdns.log'
 };
@@ -210,7 +211,7 @@ return view.extend({
 		o = s.taboption('status', form.ListValue, '_log_app', _('Log'));
 		o.value('mosdns', 'MosDNS');
 		o.value('smartdns', 'SmartDNS');
-		o.value('adguardhome', 'AdGuard Home (syslog)');
+		o.value('adguardhome', 'AdGuard Home');
 		o.default = 'mosdns';
 		o.rmempty = true;
 		o.onchange = function(ev, section_id, value) { loadLog(value); };
@@ -231,12 +232,7 @@ return view.extend({
 			var out = document.getElementById('nd-log-out');
 			if (!out) return Promise.resolve();
 			out.textContent = _('Loading...');
-			var p = (app === 'adguardhome') ?
-				fs.exec('/sbin/logread', [ '-e', 'AdGuardHome' ]).then(function(res) {
-					var lines = (res.stdout || '').split('\n');
-					return lines.slice(-101).join('\n') || _('No log yet');
-				}).catch(function() { return _('Failed to read syslog'); }) :
-				tailLog(LOGS[app] || LOGS.mosdns);
+			var p = tailLog(LOGS[app] || LOGS.mosdns);
 			return p.then(function(txt) { out.textContent = txt; });
 		}
 

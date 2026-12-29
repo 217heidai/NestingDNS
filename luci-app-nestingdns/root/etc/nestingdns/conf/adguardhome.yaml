@@ -180,7 +180,7 @@ clients:
     hosts: true
   persistent: []
 log:
-  file: ""
+  file: "/var/log/nestingdns/adguardhome.log"
   max_age: 3
   max_backups: 0
   max_size: 100
