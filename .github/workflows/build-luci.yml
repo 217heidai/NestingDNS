@@ -158,15 +158,15 @@ jobs:
           path: out/*.${{ matrix.ext }}
           if-no-files-found: error
 
-      # Publish the 25.12 aarch64_generic apk set as a Release so downstream
-      # firmware builds (changxing60) can pin-download it without artifact auth.
-      - name: Publish release (25.12 generic)
-        if: matrix.version == '25.12' && matrix.arch == 'aarch64_generic'
+      # Publish each matrix package set as a Release so downstream firmware
+      # builds (changxing60) can pin-download it without artifact auth.
+      - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -e
-          cd out && sha256sum *.apk > SHA256SUMS && cd ..
-          gh release view luci-25.12-generic >/dev/null 2>&1 || \
-            gh release create luci-25.12-generic --title "NestingDNS LuCI 25.12 aarch64_generic" --notes "adguardhome + mosdns + smartdns + luci-app-nestingdns apk set, built from luci branch."
-          gh release upload luci-25.12-generic out/*.apk out/SHA256SUMS --clobber
+          tag=luci-$(date -u +%Y%m%d)-${{ matrix.version }}-${{ matrix.arch }}
+          cd out && sha256sum *.${{ matrix.ext }} > SHA256SUMS && cd ..
+          gh release view "$tag" >/dev/null 2>&1 || \
+            gh release create "$tag" --title "NestingDNS LuCI ${{ matrix.version }} ${{ matrix.arch }}" --notes "adguardhome + mosdns + smartdns + luci-app-nestingdns package set, built from luci branch."
+          gh release upload "$tag" out/*.${{ matrix.ext }} out/SHA256SUMS --clobber
