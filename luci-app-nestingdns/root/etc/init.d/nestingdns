@@ -47,6 +47,7 @@ start_service() {
 		sed -i '/^bind \[::\]:8053 /s|$| -nftset #4:inet#passwall#psw_gfw,#6:inet#passwall#psw_gfw6|' "$CONF/smartdns.conf"
 	fi
 
+	# start back-to-front: SmartDNS -> MosDNS -> AdGuard Home
 	procd_open_instance smartdns
 	procd_set_param command /usr/sbin/smartdns -f -x -c "$CONF/smartdns.conf"
 	procd_set_param respawn 3600 5 0
@@ -76,6 +77,14 @@ start_service() {
 	else
 		/usr/libexec/nestingdns-takeover off 1000>&- 2>/dev/null
 	fi
+}
+
+# stop front-to-back: AdGuard Home -> MosDNS -> SmartDNS
+stop_service() {
+	for inst in adguardhome mosdns smartdns; do
+		ubus call service delete "{\"name\":\"nestingdns\",\"instance\":\"$inst\"}" 2>/dev/null
+		sleep 1
+	done
 }
 
 service_triggers() {
