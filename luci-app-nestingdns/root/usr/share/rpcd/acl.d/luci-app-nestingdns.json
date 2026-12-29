@@ -8,7 +8,9 @@
 				"/etc/nestingdns/site/proxy_custom.txt": [ "read" ],
 				"/etc/nestingdns/site/hosts.txt": [ "read" ],
 				"/var/log/nestingdns/mosdns.log": [ "read" ],
-				"/var/log/nestingdns/smartdns.log": [ "read" ]
+				"/var/log/nestingdns/smartdns.log": [ "read" ],
+				"/tmp/log/nestingdns/mosdns.log": [ "read" ],
+				"/tmp/log/nestingdns/smartdns.log": [ "read" ]
 			},
 			"ubus": { "service": [ "list" ], "file": [ "read" ] }
 		},
