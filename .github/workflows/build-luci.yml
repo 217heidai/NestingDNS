@@ -14,7 +14,7 @@ on:
       - '.github/workflows/build-luci.yml'
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: build-luci-${{ github.ref }}
@@ -157,3 +157,16 @@ jobs:
           name: nestingdns-${{ matrix.version }}-${{ matrix.arch }}
           path: out/*.${{ matrix.ext }}
           if-no-files-found: error
+
+      # Publish the 25.12 aarch64_generic apk set as a Release so downstream
+      # firmware builds (changxing60) can pin-download it without artifact auth.
+      - name: Publish release (25.12 generic)
+        if: matrix.version == '25.12' && matrix.arch == 'aarch64_generic'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          cd out && sha256sum *.apk > SHA256SUMS && cd ..
+          gh release view luci-25.12-generic >/dev/null 2>&1 || \
+            gh release create luci-25.12-generic --title "NestingDNS LuCI 25.12 aarch64_generic" --notes "adguardhome + mosdns + smartdns + luci-app-nestingdns apk set, built from luci branch."
+          gh release upload luci-25.12-generic out/*.apk out/SHA256SUMS --clobber
