@@ -19,7 +19,7 @@ start_service() {
 	config_get_bool takeover main takeover 0
 	if [ "$enabled" != 1 ]; then
 		# never leave dnsmasq pointing at a stopped NestingDNS
-		[ "$takeover" = 1 ] && /usr/libexec/nestingdns-takeover off
+		[ "$takeover" = 1 ] && /usr/libexec/nestingdns-takeover off 1000>&- 2>/dev/null
 		logger -t nestingdns "disabled in UCI, not starting"
 		return 0
 	fi
@@ -72,9 +72,9 @@ start_service() {
 
 	# apply/revert system DNS takeover to match UCI (idempotent)
 	if [ "$takeover" = 1 ]; then
-		/usr/libexec/nestingdns-takeover on
+		/usr/libexec/nestingdns-takeover on 1000>&- 2>/dev/null
 	else
-		/usr/libexec/nestingdns-takeover off
+		/usr/libexec/nestingdns-takeover off 1000>&- 2>/dev/null
 	fi
 }
 
