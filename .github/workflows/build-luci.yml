@@ -133,11 +133,11 @@ jobs:
         run: |
           set -e
           mkdir -p out
-          for pkg in adguardhome mosdns smartdns luci-app-nestingdns; do
+          for pkg in adguardhome mosdns smartdns luci-app-nestingdns luci-i18n-nestingdns-zh-cn; do
             find sdk/bin/packages \( -name "${pkg}_*.${{ matrix.ext }}" -o -name "${pkg}-*.${{ matrix.ext }}" \) -exec cp -v {} out/ \;
           done
           ls -l out
-          for pkg in adguardhome mosdns smartdns luci-app-nestingdns; do
+          for pkg in adguardhome mosdns smartdns luci-app-nestingdns luci-i18n-nestingdns-zh-cn; do
             found=$(find out -maxdepth 1 \( -name "${pkg}_*.${{ matrix.ext }}" -o -name "${pkg}-*.${{ matrix.ext }}" \) -print -quit)
             [ -n "$found" ] || { echo "missing $pkg ${{ matrix.ext }}"; exit 1; }
           done
