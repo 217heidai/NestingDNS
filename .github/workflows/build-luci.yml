@@ -2,14 +2,16 @@ name: Build LuCI Packages
 
 # Build adguardhome + mosdns + smartdns + luci-app-nestingdns with the
 # ImmortalWrt SDK, for 24.10 (ipk) and 25.12 (apk). Packages are vendored
-# in packages/ and luci-app-nestingdns/ on the luci branch; see
-# packages/README.md.
+# at feed root on the luci branch; see
+# README.md.
 on:
   workflow_dispatch:
   push:
     branches: [luci]
     paths:
-      - 'packages/**'
+      - 'adguardhome/**'
+      - 'mosdns/**'
+      - 'smartdns/**'
       - 'luci-app-nestingdns/**'
       - '.github/workflows/build-luci.yml'
 
@@ -96,7 +98,9 @@ jobs:
           git -C /tmp/iw sparse-checkout set package/libs/openssl
           mkdir -p package/libs
           cp -r /tmp/iw/package/libs/openssl package/libs/openssl
-          sh "$GITHUB_WORKSPACE/packages/install.sh" "$PWD"
+          echo "src-link nestingdns $GITHUB_WORKSPACE" >> feeds.conf.default
+          ./scripts/feeds update nestingdns
+          ./scripts/feeds install -p nestingdns adguardhome mosdns smartdns luci-app-nestingdns
           for pkg in adguardhome mosdns smartdns luci-app-nestingdns; do
             echo "CONFIG_PACKAGE_$pkg=m" >> .config
           done
@@ -127,8 +131,8 @@ jobs:
             make package/libs/openssl/compile V=s
           for pkg in adguardhome mosdns smartdns; do
               echo "=== building $pkg"
-            make "package/nestingdns/$pkg/compile" -j"$(nproc)" || \
-              make "package/nestingdns/$pkg/compile" V=s
+            make "package/feeds/nestingdns/$pkg/compile" -j"$(nproc)" || \
+              make "package/feeds/nestingdns/$pkg/compile" V=s
           done
           # luci-app is arch-all packaging. The toplevel dependency graph
           # would build luci-base's runtime deps (lucihttp/ucode/rpcd...)
@@ -137,7 +141,7 @@ jobs:
           make package/feeds/luci/luci-base/host/compile -j"$(nproc)" || make package/feeds/luci/luci-base/host/compile V=s
           export PATH="$PWD/staging_dir/host/bin:$PATH"
           echo "=== building luci-app-nestingdns"
-          TOPDIR="$PWD" make -C package/nestingdns/luci-app-nestingdns compile V=s
+          TOPDIR="$PWD" make -C package/feeds/nestingdns/luci-app-nestingdns compile V=s
 
       - name: Collect packages
         run: |

@@ -4,7 +4,7 @@
 
 ## 架构：编排层
 
-`luci-app-nestingdns` 只含 LuCI 页面 + UCI + procd init + NestingDNS 配置，三个二进制来自本仓库 `../packages/` 自带编译（照 ImmortalWrt packages feed 原样 vendoring，来源见 `../packages/README.md`）：
+`luci-app-nestingdns` 只含 LuCI 页面 + UCI + procd init + NestingDNS 配置，三个二进制与本应用同在 feed 根目录（照 ImmortalWrt packages feed 原样 vendoring）：
 
 | 包 | 版本 | 二进制 |
 |---|---|---|
@@ -16,7 +16,7 @@
 
 ## CI 出包
 
-`.github/workflows/build-luci.yml`：ImmortalWrt 24.10（ipk）/ 25.12（apk）× x86_64 / aarch64_cortex-a53 / aarch64_generic 六组合，每组合 5 个包（三个二进制 + luci-app + 中文语言包）。push 到 `luci` 分支改动 `packages/`、`luci-app-nestingdns/` 或 workflow 时自动触发。
+`.github/workflows/build-luci.yml`：ImmortalWrt 24.10（ipk）/ 25.12（apk）× x86_64 / aarch64_cortex-a53 / aarch64_generic 六组合，每组合 5 个包（三个二进制 + luci-app + 中文语言包）。push 到 `luci` 分支改动任一包目录或 workflow 时自动触发。
 
 ## 安装
 
