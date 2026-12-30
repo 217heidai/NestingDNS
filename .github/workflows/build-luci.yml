@@ -16,7 +16,7 @@ on:
       - '.github/workflows/build-luci.yml'
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: build-luci-${{ github.ref }}
@@ -34,17 +34,9 @@ jobs:
             arch: x86_64
             target: x86/64
             ext: ipk
-          - version: '24.10'
-            arch: aarch64_cortex-a53
-            target: mediatek/filogic
-            ext: ipk
           - version: '25.12'
             arch: x86_64
             target: x86/64
-            ext: apk
-          - version: '25.12'
-            arch: aarch64_cortex-a53
-            target: mediatek/filogic
             ext: apk
           - version: '24.10'
             arch: aarch64_generic
@@ -162,18 +154,3 @@ jobs:
           path: out/*.${{ matrix.ext }}
           if-no-files-found: error
 
-      # Publish each matrix package set as a Release so downstream firmware
-      # builds (changxing60) can pin-download it without artifact auth.
-      - name: Publish release
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -e
-          tag=$(date -u +%Y%m%d)
-          mkdir -p rel
-          ts=$(date -u +%Y%m%d%H%M%S)
-          for f in out/*.${{ matrix.ext }}; do b=$(basename "$f" .${{ matrix.ext }}); cp "$f" "rel/${{ matrix.version }}-${{ matrix.arch }}-$b-$ts.${{ matrix.ext }}"; done
-          cd rel && sha256sum * > "SHA256SUMS-${{ matrix.version }}-${{ matrix.arch }}-$ts" && cd ..
-          gh release view "$tag" >/dev/null 2>&1 || \
-            gh release create "$tag" --title "NestingDNS LuCI $tag" --notes "adguardhome + mosdns + smartdns + luci-app-nestingdns package sets for 24.10/25.12 x x86_64/aarch64_cortex-a53/aarch64_generic, built from luci branch."
-          gh release upload "$tag" rel/* --clobber
